@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkmoor Kitchen &amp; Bath | Demo remodeling website</title>
+<meta name="description" content="Demonstration website for a made-up kitchen and bathroom remodeler, by Adrious.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBDD74">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demobar"><div class="wrap">
+  <p><b>Demonstration site.</b> Larkmoor is a made-up company. Design by <a href="https://batman-e.github.io/Agency-Website-/">Adrious</a>.</p>
+  <button type="button" id="notes" aria-pressed="false" hidden>Show design notes</button>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Larkmoor<span>Kitchen &amp; Bath</span></a>
+  <nav aria-label="Main">
+    <a href="#prices">Prices</a>
+    <a href="#work">Kitchens and baths</a>
+    <a href="#steps">How it works</a>
+    <a class="phone keep" href="tel:+12145550142">(214) 555-0142</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-text">
+    <h1>Know what your kitchen will cost before we lift a hammer</h1>
+    <p class="lead">Larkmoor remodels kitchens and bathrooms in and around Dallas. Check our price ranges now, then get a written, itemized price after one home visit.</p>
+    <p class="hero-actions"><a class="btn" href="#ask">Request an estimate</a><a class="textlink" href="#prices">See price ranges</a></p>
+    <p class="note"><b>Design note.</b> The first screen says what the company does, where it works, and what to do next. The phone number stays in reach for people who would rather call.</p>
+  </div>
+  <div class="hero-pic"><img src="img/galley.jpg" width="1024" height="713" alt="Long kitchen with pale blue cabinets, stone counters, and a wood floor leading to a garden door" fetchpriority="high"></div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>What will it cost?</h2>
+  <p class="sub">Pick a room and the size of the job. Most of our projects land inside these ranges.</p>
+  <div class="picker" id="picker">
+    <div class="choices">
+      <fieldset>
+        <legend>Room</legend>
+        <div class="opts two">
+          <label class="opt"><input type="radio" name="room" value="kitchen" checked><span>Kitchen</span></label>
+          <label class="opt"><input type="radio" name="room" value="bathroom"><span>Bathroom</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Size of the job</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="scope" value="refresh"><span>Refresh<small>Keep the bones, change the surfaces</small></span></label>
+          <label class="opt"><input type="radio" name="scope" value="full" checked><span>Full remodel<small>All new, in the same layout</small></span></label>
+          <label class="opt"><input type="radio" name="scope" value="layout"><span>New layout<small>Move walls, plumbing, or gas</small></span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="quote" aria-live="polite">
+      <h3 id="q-title">Full remodel, kitchen</h3>
+      <p class="range" id="q-range">$45,000 to $80,000</p>
+      <div class="scale" aria-hidden="true"><div class="track" id="q-track" style="--a:30%;--b:53.33%"><i></i></div><p class="ends"><span>$0</span><span>$150,000</span></p></div>
+      <dl class="facts">
+        <div><dt>Time on site</dt><dd id="q-time">7 to 10 weeks</dd></div>
+        <div><dt>What we do</dt><dd id="q-work">New cabinets, counters, floor, lighting, and appliances in the same layout.</dd></div>
+      </dl>
+      <a class="btn" id="q-ask" href="#ask">Ask about this project</a>
+    </div>
+  </div>
+  <p class="small">Sample prices for this demo. A real company's own ranges go here.</p>
+  <p class="note"><b>Design note.</b> 13 of the 15 US remodelers Adrious checked gave no price guidance. A range helps homeowners judge the fit before they call, and the button carries their choice into the form.</p>
+</section>
+
+<section class="work" id="work"><div class="wrap">
+  <h2>Rooms people cook, wash, and argue in</h2>
+  <p class="sub">Stock photos stand in here. A real company would show its own finished jobs, with the neighborhood, price range, and time each one took.</p>
+  <div class="shots">
+    <figure class="big"><div class="pic"><img loading="lazy" src="img/island.jpg" width="1024" height="768" alt="Dark kitchen with a wood-topped island, stools, and black pendant lights"></div><figcaption><b>An island that seats four</b>Dark cabinets, a wood breakfast bar, and pendants hung low over it.</figcaption></figure>
+    <figure class="mid"><div class="pic"><img loading="lazy" src="img/lantern.jpg" width="1024" height="768" alt="White kitchen with a steel fridge, lantern light, and small stone-topped table"></div><figcaption><b>White cabinets, dark counters</b>Cabinets run to the ceiling, so there is no shelf to dust.</figcaption></figure>
+    <figure class="mid"><div class="pic"><img loading="lazy" src="img/bath.jpg" width="1024" height="768" alt="Bathroom with a long concrete sink, wood-framed mirror, and blue door"></div><figcaption><b>One long concrete sink</b>Open shelf below, wood-framed mirror and windows above.</figcaption></figure>
+    <figure class="big"><div class="pic"><img loading="lazy" src="img/marble.jpg" width="1024" height="683" alt="Kitchen with flat cabinet doors, a marble-look backsplash, and a matching island"></div><figcaption><b>Backsplash and island to match</b>Flat doors with no handles keep the eye on the stone.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="steps wrap" id="steps">
+  <h2>From first call to last coat of paint</h2>
+  <ol>
+    <li><h3>We call you back</h3><p>Within one working day. It takes about ten minutes.</p></li>
+    <li><h3>We visit and measure</h3><p>One visit, about an hour. Tell us what bothers you most about the room.</p></li>
+    <li><h3>You get a written price</h3><p>Itemized, so you can see what each part costs and change your mind on paper.</p></li>
+    <li><h3>We build it</h3><p>You have a start date, an end date, and one person to call.</p></li>
+  </ol>
+  <p class="note"><b>Design note.</b> 11 of the 15 sites gave no reply time. This page says "one working day" beside the form and again here. A real company picks a time it can keep.</p>
+</section>
+
+<section class="reviews wrap" aria-label="Reviews">
+  <div class="slot">
+    <h2>Real reviews go here</h2>
+    <p>Larkmoor is made up, so it has no customers to quote. On a real site, this space holds three Google reviews, each with the reviewer's name and a link to the original, plus the company's license and insurance details where they apply.</p>
+  </div>
+</section>
+
+<section class="ask" id="ask"><div class="wrap">
+  <div>
+    <h2>Tell us about the room</h2>
+    <p class="lead">A few quick answers are enough to start. We'll call within one working day, and the visit and written price are free.</p>
+    <p class="lead">Rather talk now? Call <a class="phone" href="tel:+12145550142">(214) 555-0142</a>.</p>
+    <p class="note"><b>Design note.</b> The form asks only what is needed to call back and prepare. Send it to see the message the business would receive.</p>
+  </div>
+  <div class="card" id="ask-card">
+    <form class="est" id="form" data-page="Homepage" novalidate>
+      <fieldset class="wide">
+        <legend>What would you like remodeled?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="project" value="kitchen" data-label="Kitchen" checked><span>Kitchen</span></label>
+          <label class="opt"><input type="radio" name="project" value="bathroom" data-label="Bathroom"><span>Bathroom</span></label>
+          <label class="opt"><input type="radio" name="project" value="both" data-label="Kitchen and bathroom"><span>Both</span></label>
+        </div>
+      </fieldset>
+      <p class="wide"><label class="l" for="f-name">Your name</label><input id="f-name" type="text" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" role="alert"></span></p>
+      <p><label class="l" for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" autocomplete="tel" required aria-describedby="e-phone"><span class="err" id="e-phone" role="alert"></span></p>
+      <p><label class="l" for="f-zip">ZIP code</label><input id="f-zip" type="text" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="e-zip"><span class="err" id="e-zip" role="alert"></span></p>
+      <p class="wide"><label class="l" for="f-scope">How big is the job? <i>(a guess is fine)</i></label>
+        <select id="f-scope" name="scope"><option value="unsure">Not sure yet</option><option value="refresh">Refresh</option><option value="full">Full remodel</option><option value="layout">New layout</option></select></p>
+      <button class="btn wide" type="submit">Request an estimate</button>
+      <p class="wide fine">We call back within one working day. Demo form: nothing you type is sent or saved.</p>
+      <noscript><p class="wide">This form needs JavaScript turned on.</p></noscript>
+    </form>
+    <div class="done" id="done" hidden>
+      <h2 tabindex="-1">Request received</h2>
+      <p>We'll call you within one working day to ask a few questions and set a time to visit.</p>
+      <div class="inbox">
+        <h3>What the business would get by email</h3>
+        <dl id="lead"></dl>
+      </div>
+      <p class="fine">This is a demo, so nothing was sent.</p>
+      <p><button class="btn" type="button" id="again">Try the form again</button></p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Larkmoor Kitchen &amp; Bath</b>, Dallas, Texas. <a href="kitchen-estimate.html">Kitchen estimate page</a></p>
+      <p>This is demonstration work by <a href="https://batman-e.github.io/Agency-Website-/">Adrious</a>. The company, phone number, prices, and timelines are made up.</p>
+    </div>
+    <details>
+      <summary>Photo credits</summary>
+      <p>Stock photos under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, and some brightened. The photographers are not connected with this site.</p>
+      <ul>
+        <li>Galley kitchen: <a href="https://www.flickr.com/photos/associatedfabrication/3020281858">east11th_1</a> by Associated Fabrication</li>
+        <li>Island kitchen: <a href="https://www.flickr.com/photos/109249103@N05/11065804413">Grange Kitchen</a> by outreachr.com</li>
+        <li>White kitchen: <a href="https://www.flickr.com/photos/sharonhahndarlin/16567100720">Berkeley, California</a> by Sharon Hahn Darlin</li>
+        <li>Marble kitchen: <a href="https://www.flickr.com/photos/egfocus/9089723477">Embassy Gardens show apartments</a> by EG Focus</li>
+        <li>Bathroom: <a href="https://www.flickr.com/photos/tjeerd/20662886701">Bathroom at Lilly Village</a> by Tjeerd Wiersma</li>
+      </ul>
+    </details>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

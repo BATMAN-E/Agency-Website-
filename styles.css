@@ -77,6 +77,10 @@ a{color:var(--deep);text-underline-offset:.2em}
 .strip{flex:1;height:1.35rem;background:linear-gradient(90deg,var(--tape) calc(var(--n)/15*100%),#DDE4E5 0);
   -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/15 - 3px),#0000 0 calc(100%/15));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/15 - 3px),#0000 0 calc(100%/15))}
 
+.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem 3.5rem;align-items:center;padding-top:5rem}
+.shot{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 18px 34px -22px #14283a80}
+.shot img{display:block;width:100%;height:auto}
+
 .price{padding-block:5rem}
 .pilot{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);background:var(--deep);color:#fff;border-radius:6px;overflow:hidden}
 .pilot-main{padding:clamp(1.6rem,4vw,3.25rem)}
@@ -121,11 +125,12 @@ textarea{resize:vertical}
 footer{padding-block:2rem;display:flex;flex-wrap:wrap;gap:.3rem 2rem;justify-content:space-between}
 
 @media (max-width:60rem){
-  .hero,.faq,.contact>.wrap,.pilot{grid-template-columns:minmax(0,1fr)}
+  .hero,.work,.faq,.contact>.wrap,.pilot{grid-template-columns:minmax(0,1fr)}
   .hero{padding-block:1.25rem 3.5rem;gap:2.75rem}
   .steps ol{grid-template-columns:1fr;gap:1.6rem}
   .steps li{display:grid;grid-template-columns:4.2rem 1fr}.steps li::before{grid-row:1/3}
   .find,.price,.steps,.faq,.contact{padding-block:3.5rem}
+  .work{padding-top:3.5rem}
 }
 @media (max-width:44rem){
   .top nav{gap:.9rem;font-size:.95rem;width:100%;justify-content:space-between;white-space:nowrap}

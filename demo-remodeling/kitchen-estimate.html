@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen remodeling in Dallas | Larkmoor demo landing page</title>
+<meta name="description" content="Demonstration landing page for a made-up kitchen remodeler, by Adrious.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBDD74">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="has-sticky">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demobar"><div class="wrap">
+  <p><b>Demonstration site.</b> Larkmoor is a made-up company. Design by <a href="https://batman-e.github.io/Agency-Website-/">Adrious</a>.</p>
+  <button type="button" id="notes" aria-pressed="false" hidden>Show design notes</button>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Larkmoor<span>Kitchen &amp; Bath</span></a>
+  <a class="phone" href="tel:+12145550142">(214) 555-0142</a>
+</div></header>
+
+<main id="main">
+<section class="land"><div class="land-grid">
+  <div>
+    <h1>Get a real price for your Dallas kitchen remodel</h1>
+    <p class="lead">One visit, then a written price that shows what each part costs. Most full remodels run $45,000 to $80,000.</p>
+    <ul class="checks">
+      <li>A call back within one working day</li>
+      <li>A free home visit and written price</li>
+      <li>One person to call from start to finish</li>
+    </ul>
+    <p class="note"><b>Design note.</b> This page is for people who tap an ad for kitchen remodeling. It covers one service in one city, with no menu to wander into, and the form is on the first screen on a computer.</p>
+  </div>
+  <div class="card" id="ask-card">
+    <form class="est" id="form" data-page="Kitchen estimate page" novalidate>
+      <h2 class="wide">Request your kitchen estimate</h2>
+      <p class="wide"><label class="l" for="f-name">Your name</label><input id="f-name" type="text" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" role="alert"></span></p>
+      <p><label class="l" for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" autocomplete="tel" required aria-describedby="e-phone"><span class="err" id="e-phone" role="alert"></span></p>
+      <p><label class="l" for="f-zip">ZIP code</label><input id="f-zip" type="text" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="e-zip"><span class="err" id="e-zip" role="alert"></span></p>
+      <p class="wide"><label class="l" for="f-scope">How big is the job? <i>(a guess is fine)</i></label>
+        <select id="f-scope" name="scope"><option value="unsure">Not sure yet</option><option value="refresh">Refresh</option><option value="full">Full remodel</option><option value="layout">New layout</option></select></p>
+      <button class="btn wide" type="submit">Request an estimate</button>
+      <p class="wide fine">We call back within one working day. Demo form: nothing you type is sent or saved.</p>
+      <noscript><p class="wide">This form needs JavaScript turned on.</p></noscript>
+    </form>
+    <div class="done" id="done" hidden>
+      <h2 tabindex="-1">Request received</h2>
+      <p>We'll call you within one working day to ask a few questions and set a time to visit.</p>
+      <div class="inbox">
+        <h3>What the business would get by email</h3>
+        <dl id="lead"></dl>
+      </div>
+      <p class="fine">This is a demo, so nothing was sent.</p>
+      <p><button class="btn" type="button" id="again">Try the form again</button></p>
+    </div>
+  </div>
+  <div class="land-pic"><img src="img/range.jpg" width="681" height="1024" alt="Kitchen with a wide range hood, grey tile, globe lights, and red stools at a dark island"></div>
+</div></section>
+
+<section class="prices wrap">
+  <h2>Three sizes of kitchen job</h2>
+  <p class="sub">Not sure which one is yours? Leave the form on "Not sure yet" and we'll work it out together.</p>
+  <ul class="tiers">
+    <li><h3>Refresh</h3><p>New counters, backsplash, paint, and cabinet doors. Everything stays where it is.</p><p><b>$18,000 to $30,000</b><em>3 to 4 weeks on site</em></p></li>
+    <li><h3>Full remodel</h3><p>New cabinets, counters, floor, lighting, and appliances in the same layout.</p><p><b>$45,000 to $80,000</b><em>7 to 10 weeks on site</em></p></li>
+    <li><h3>New layout</h3><p>Walls, plumbing, or gas lines move. Includes drawings and permits.</p><p><b>$85,000 to $140,000</b><em>12 to 16 weeks on site</em></p></li>
+  </ul>
+  <p class="small">Sample prices for this demo. A real company's own ranges go here.</p>
+  <p class="note"><b>Design note.</b> Showing prices lets homeowners rule themselves in or out, so the business spends less time on calls that were never going to fit.</p>
+</section>
+
+<section class="reviews wrap" aria-label="Reviews">
+  <div class="slot">
+    <h2>Real reviews go here</h2>
+    <p>Larkmoor is made up, so it has no customers to quote. On a real page, two or three Google reviews about kitchens go here, linked to the originals.</p>
+  </div>
+</section>
+
+<section class="faq"><div class="wrap">
+  <h2>Before you ask us over</h2>
+  <div>
+    <details open><summary>Does the visit cost anything?</summary><p>No. The visit and the written price are free, and you can take the price away and think about it.</p></details>
+    <details><summary>Can I use my kitchen during the work?</summary><p>Not for most of a full remodel. We can set up a spare sink and move your fridge to another room so you can still make coffee and simple meals.</p></details>
+    <details><summary>What if the price changes partway through?</summary><p>We don't do extra work without asking. If we open a wall and find a problem, you get the cost in writing and decide before we go on.</p></details>
+    <details><summary>Which areas do you cover?</summary><p>Dallas and the suburbs within about 25 miles. Put your ZIP code on the form and we'll tell you when we call.</p></details>
+  </div>
+</div></section>
+
+<section class="last"><div class="wrap">
+  <div><h2>Ready for a real number?</h2><p>It takes about a minute. We call back within one working day.</p></div>
+  <a class="btn" href="#ask-card">Request an estimate</a>
+</div></section>
+</main>
+<div class="sticky"><a class="btn" href="#ask-card">Request an estimate</a></div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Larkmoor Kitchen &amp; Bath</b>, Dallas, Texas. <a href="index.html">Larkmoor homepage</a></p>
+      <p>This is demonstration work by <a href="https://batman-e.github.io/Agency-Website-/">Adrious</a>. The company, phone number, prices, and timelines are made up.</p>
+    </div>
+    <details>
+      <summary>Photo credits</summary>
+      <p>Stock photos under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, and some brightened. The photographers are not connected with this site.</p>
+      <ul>
+        <li>Kitchen with range hood: <a href="https://www.flickr.com/photos/95499292@N07/20436257976">VIZ Install 9</a> by Craftsman Court Ceramics</li>
+      </ul>
+    </details>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

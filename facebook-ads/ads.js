@@ -12,7 +12,7 @@ tip.textContent='$'+m[0].toFixed(2)+' each: '+m[1]+(m[1]==1?' conversation':' co
 tip.style.left=Math.max(0,Math.min(b.left-p.left-100,p.width-tip.offsetWidth))+'px'}
 c.addEventListener('pointermove',show);c.addEventListener('pointerdown',show);c.addEventListener('pointerleave',function(){tip.hidden=true});
 var $=function(i){return document.getElementById(i)},n=function(i){return Math.max(0,parseFloat($(i).value)||0)},f=function(v){return(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US')};
-function calc(){var pc=function(i){return Math.min(100,n(i))/100},leads=n('cpl')?Math.round(n('spend')/n('cpl')):0,est=Math.round(leads*pc('book')),jobs=Math.floor(est*pc('win')+1e-9),rev=jobs*n('job'),cost=rev*pc('cost'),ads=n('spend')+n('fee');
-$('o-leads').textContent=leads;$('o-est').textContent=est;$('o-jobs').textContent=jobs;$('o-rev').textContent=f(rev);$('o-cost').textContent=f(-cost).replace('-$0','$0');$('o-ads').textContent=f(-ads);$('o-left').textContent=f(rev-cost-ads)}
+function calc(){var pc=function(i){return Math.min(100,n(i))/100},leads=n('cpl')?Math.round(n('spend')/n('cpl')):0,est=Math.round(leads*pc('book')*10)/10,jobs=Math.round(est*pc('win')*100)/100,rev=jobs*n('job'),cost=rev*pc('cost'),ads=n('spend')+n('fee');
+$('o-leads').textContent=leads;$('o-est').textContent=est;$('o-jobs').textContent=jobs;$('o-note').textContent=jobs>0&&jobs<1?'Jobs are an average. At this rate, one job comes in about every '+(Math.round(10/jobs)/10)+' months. ':jobs?'Jobs are an average, so some months will bring more and some fewer. ':'';$('o-rev').textContent=f(rev);$('o-cost').textContent=f(-cost).replace('-$0','$0');$('o-ads').textContent=f(-ads);$('o-left').textContent=f(rev-cost-ads)}
 $('calc').addEventListener('input',calc);calc();
 })();

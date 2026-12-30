@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#E6EBEA">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="ads.css">
+<link rel="stylesheet" href="ads.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -79,21 +79,22 @@
 </section>
 
 <section class="wrap money" id="money">
-<h2>Work out what the ads would need to earn</h2>
-<p class="intro">Change any number to match your business.</p>
+<h2>Plan an ad budget</h2>
+<p class="intro">Change any number to match your business. The result is for an average month.</p>
 <div class="sheet"><p class="stuck">example numbers</p>
 <form class="in" id="calc" onsubmit="return false">
-<p><label for="spend">Ad spend per month</label><span class="u">$<input id="spend" type="number" min="0" step="50" value="900"></span></p>
-<p><label for="cpl">Cost of each lead</label><span class="u">$<input id="cpl" type="number" min="1" step="1" value="43"></span></p>
-<p><label for="book">Leads who book an estimate</label><span class="u"><input id="book" type="number" min="0" max="100" value="30">%</span></p>
-<p><label for="win">Estimates that become jobs</label><span class="u"><input id="win" type="number" min="0" max="100" value="20">%</span></p>
-<p><label for="job">Average job</label><span class="u">$<input id="job" type="number" min="0" step="100" value="11800"></span></p>
-<p><label for="cost">Of that, crew and materials</label><span class="u"><input id="cost" type="number" min="0" max="100" value="70">%</span></p>
-<p><label for="fee">My fee per month</label><span class="u">$<input id="fee" type="number" min="0" step="50" value="500"></span></p>
+<h3>Example month</h3>
+<p><label for="spend">Ad spend per month</label><span class="u"><i>$</i><input id="spend" type="number" min="0" step="50" value="900"><i></i></span></p>
+<p><label for="cpl">Cost of each lead</label><span class="u"><i>$</i><input id="cpl" type="number" min="1" step="1" value="43"><i></i></span></p>
+<p><label for="book">Leads who book an estimate</label><span class="u"><i></i><input id="book" type="number" min="0" max="100" value="30"><i>%</i></span></p>
+<p><label for="win">Estimates that become jobs</label><span class="u"><i></i><input id="win" type="number" min="0" max="100" value="20"><i>%</i></span></p>
+<p><label for="job">Average job</label><span class="u"><i>$</i><input id="job" type="number" min="0" step="100" value="11800"><i></i></span></p>
+<p><label for="cost">Of that, crew and materials</label><span class="u"><i></i><input id="cost" type="number" min="0" max="100" value="70"><i>%</i></span></p>
+<p><label for="fee">Monthly management fee</label><span class="u"><i>$</i><input id="fee" type="number" min="0" step="50" value="500"><i></i></span></p>
 </form>
-<div class="out" aria-live="polite"><dl>
-<div><dt>Leads</dt><dd id="o-leads"></dd></div><div><dt>Estimates booked</dt><dd id="o-est"></dd></div><div><dt>Jobs won</dt><dd id="o-jobs"></dd></div><div><dt>Revenue from those jobs</dt><dd id="o-rev"></dd></div><div><dt>Crew and materials</dt><dd id="o-cost"></dd></div><div><dt>Ads and my fee</dt><dd id="o-ads"></dd></div><div class="tot"><dt>Left for overhead and profit</dt><dd id="o-left"></dd></div></dl>
-<p>An estimate from the numbers on this sheet. It isn’t a client’s result or a promise.</p></div>
+<div class="out" aria-live="polite"><h3>Example result</h3><dl>
+<div><dt>Leads</dt><dd id="o-leads"></dd></div><div><dt>Estimates booked</dt><dd id="o-est"></dd></div><div><dt>Jobs won</dt><dd id="o-jobs"></dd></div><div><dt>Revenue from those jobs</dt><dd id="o-rev"></dd></div><div><dt>Crew and materials</dt><dd id="o-cost"></dd></div><div><dt>Ads and management fee</dt><dd id="o-ads"></dd></div><div class="tot"><dt>Left for overhead and profit</dt><dd id="o-left"></dd></div></dl>
+<p><span id="o-note"></span>This is an estimate from these numbers, not a client’s result or a promise.</p></div>
 </div>
 <p class="note">The $43 lead is the median for US home improvement lead campaigns from April 2025 to June 2026, in <a href="https://www.wordstream.com/wp-content/uploads/2026/09/ws-guide-facebook-ads-benchmarks-2026.pdf">WordStream’s 2026 benchmarks</a>. The other starting numbers are my assumptions, so use your own.</p>
 </section>
@@ -102,5 +103,5 @@
 </main>
 <footer class="wrap"><p><b>Adrious</b>, run by Eusha Mohammad Khan</p><p>Roof photo: <a href="https://www.flickr.com/photos/calliope/1656706">frosty shadow on roof</a> by liz west, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and drawn on.</p></footer>
 <script>window.MSGS=[[0.018, 239, 4.22], [0.025, 55, 1.39], [0.028, 152, 4.27], [0.033, 214, 7.14], [0.042, 145, 6.13], [0.043, 112, 4.87], [0.05, 39, 1.95], [0.051, 48, 2.43], [0.055, 42, 2.32], [0.06, 85, 5.13], [0.07, 92, 6.47], [0.074, 28, 2.07], [0.076, 61, 4.62], [0.098, 116, 11.38], [0.13, 66, 8.59], [0.151, 51, 7.69], [0.174, 16, 2.78], [0.195, 13, 2.54], [0.198, 31, 6.13], [0.2, 8, 1.6], [0.209, 42, 8.78], [0.214, 11, 2.35], [0.228, 6, 1.37], [0.23, 5, 1.15], [0.311, 7, 2.18], [0.313, 40, 12.52], [0.323, 46, 14.88], [0.325, 43, 13.96], [0.349, 37, 12.93], [0.367, 85, 31.23], [0.427, 9, 3.84], [0.429, 54, 23.14], [0.44, 5, 2.2], [0.484, 9, 4.36], [0.539, 17, 9.17], [0.62, 4, 2.48], [0.641, 20, 12.83], [0.728, 5, 3.64], [0.8, 8, 6.4], [1.11, 1, 1.11]]</script>
-<script src="ads.js"></script>
+<script src="ads.js?v=2"></script>
 </body></html>

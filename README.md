@@ -19,14 +19,12 @@ GitHub's rules say Pages is not for running an online business or a site that is
 
 ## 3. Switch on the contact form
 
-The form uses [FormSubmit](https://formsubmit.co), which is free and needs no account.
+1. Create a free account at [Web3Forms](https://web3forms.com) with the email address that should receive inquiries. The free plan covers 250 messages a month.
+2. Paste the access key it gives you into `formKey` in `settings.js`.
+3. Send yourself a test message from the live site.
 
-1. Once the site is online, fill in the form yourself and send it.
-2. FormSubmit emails you a confirmation link. Open it. Check spam if it isn't in your inbox.
-3. Send the form again and check that the message arrives.
-4. FormSubmit also gives you a random code to use in place of your address. Paste it into `inbox` in `settings.js` so your email isn't readable in the site's files. Earlier versions stay visible in the repository's history.
-
-If you change to a different email address, confirm it again the same way.
+With no key, the form uses [FormSubmit](https://formsubmit.co) and the `inbox` address instead. FormSubmit had several outages in December 2026.
+If either service fails, the form offers visitors a ready-written email, so set `publicEmail` too.
 
 ## Changing something later
 

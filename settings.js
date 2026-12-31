@@ -8,6 +8,11 @@ window.SITE = {
   // code FormSubmit emails you when you confirm the form (see README.md).
   inbox: "eushamdkhan123@gmail.com",
 
+  // Optional, and more reliable. A free access key from https://web3forms.com.
+  // When this is set, the form uses Web3Forms and "inbox" above is ignored.
+  // The key is meant to be public, so it is safe in this file.
+  formKey: "",
+
   // Optional. An email address to show on the page next to the form.
   publicEmail: "eushamdkhan123@gmail.com",
 

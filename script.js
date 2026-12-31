@@ -3,6 +3,7 @@
   var name = (site.name || "").trim();
   var email = (site.publicEmail || "").trim();
   var inbox = (site.inbox || "").trim();
+  var formKey = (site.formKey || "").trim();
   document.documentElement.classList.add("js");
 
   if (name) {
@@ -15,7 +16,7 @@
     link.href = "mailto:" + email;
     document.getElementById("direct").hidden = false;
   }
-  document.getElementById("setup").hidden = Boolean(inbox);
+  document.getElementById("setup").hidden = Boolean(inbox || formKey);
 
   // Social links: show only the ones set in settings.js.
   var links = [["Facebook", site.facebook], ["Instagram", site.instagram], ["LinkedIn", site.linkedin]]
@@ -88,7 +89,7 @@
       bad[0].focus();
       return;
     }
-    if (!inbox) {
+    if (!inbox && !formKey) {
       out.textContent = "This form isn't connected yet. The site owner needs to add an email address in settings.js.";
       return;
     }
@@ -97,31 +98,56 @@
       return;
     }
     var data = Object.fromEntries(new FormData(form));
-    data._subject = "Website inquiry: " + data.website;
-    data._template = "table";
+    var trap = data._honey;
+    delete data._honey;
     var btn = form.querySelector("button");
     btn.disabled = true;
     out.textContent = "Sending…";
-    fetch("https://formsubmit.co/ajax/" + encodeURI(inbox), {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data)
-    })
-      .then(function (r) { return r.json(); })
+    deliver(data, trap)
       .then(function (res) {
-        // The service can answer "success": "false" with a normal status, so check the field.
+        // Both services can report a failure with a normal status, so check the field.
         if (String(res.success) === "true") {
           form.reset();
           out.textContent = "Sent. You'll hear from me within two working days.";
-        } else if (/activat/i.test(res.message || "")) {
-          out.textContent = "This form isn't switched on yet. The site owner needs to confirm it from the email FormSubmit just sent.";
         } else {
           throw new Error(res.message);
         }
       })
-      .catch(function () {
-        out.textContent = "That didn't send. Try again" + (email ? ", or write to " + email + "." : " in a minute.");
-      })
+      .catch(function () { offerEmail(data); })
       .finally(function () { btn.disabled = false; });
   });
+
+  // Web3Forms when formKey is set, otherwise FormSubmit. Gives up after 15 seconds.
+  function deliver(data, trap) {
+    var subject = "Website inquiry: " + data.website;
+    var url = formKey ? "https://api.web3forms.com/submit" : "https://formsubmit.co/ajax/" + encodeURI(inbox);
+    var extra = formKey
+      ? { access_key: formKey, subject: subject, from_name: (name || "Website") + " contact form" }
+      : { _subject: subject, _template: "table", _honey: trap };
+    if (formKey && trap) return Promise.reject(new Error("spam trap"));
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 15000);
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(Object.assign({}, data, extra)),
+      signal: stop.signal
+    })
+      .then(function (r) { return r.json(); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // If delivery fails, keep what was typed and offer it as a ready-written email.
+  function offerEmail(data) {
+    if (!email) {
+      out.textContent = "That didn't send. Try again in a few minutes.";
+      return;
+    }
+    var body = "Website: " + data.website + "\n\n" + (data.message ? data.message + "\n\n" : "") + data.name + "\n" + data.email;
+    var link = document.createElement("a");
+    link.href = "mailto:" + email + "?subject=" + encodeURIComponent("Website inquiry: " + data.website) + "&body=" + encodeURIComponent(body);
+    link.textContent = "Send it by email instead";
+    out.textContent = "The form couldn't send that. ";
+    out.append(link, ", with your message already filled in, or write to " + email + ".");
+  }
 })();
